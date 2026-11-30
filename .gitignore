@@ -1,0 +1,5 @@
+# segredos
+.env
+config.php
+# imagens geradas, originais dos clientes e lixeira
+saida/

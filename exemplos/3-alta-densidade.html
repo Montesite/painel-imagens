@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemplo 3 · Alta densidade</title>
+<style>
+:root{--tinta:#111;--fraca:#666;--borda:#d6d6d6;--cinza:#f3f3f3;--verm:#d0021b;--azul:#0b57d0;--ok:#0a7c3b;--amar:#b26a00;
+  --sans:"Hiragino Sans","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:12px/1.4 var(--sans);color:var(--tinta);background:#fff}
+.nav{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:2px solid var(--verm);background:#fff}
+.nav b{font-size:14px;margin-right:6px}
+.nav input{border:1px solid var(--borda);padding:4px 6px;font:inherit;width:240px}
+.btn{font:700 12px var(--sans);border:1px solid var(--borda);background:#fff;padding:4px 10px;cursor:pointer}
+.btn.r{background:var(--verm);border-color:var(--verm);color:#fff}
+.btn.a{background:var(--azul);border-color:var(--azul);color:#fff}
+.nums{display:flex;margin-left:auto;border:1px solid var(--borda)}
+.nums div{padding:3px 10px;border-left:1px solid var(--borda);text-align:center}
+.nums div:first-child{border-left:0}
+.nums b{display:block;font-size:15px;line-height:1.1}
+.nums small{color:var(--fraca)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;height:calc(100vh - 47px)}
+.mod{border-right:1px solid var(--borda);display:flex;flex-direction:column;min-height:0}
+.tab{display:flex;border-bottom:1px solid var(--borda);background:var(--cinza)}
+.tab span{padding:5px 12px;border-right:1px solid var(--borda);cursor:pointer;color:var(--fraca)}
+.tab span.on{background:#fff;color:var(--tinta);font-weight:700;box-shadow:inset 0 2px 0 var(--verm)}
+.tab .x{margin-left:auto;display:flex;gap:4px;padding:3px 6px;align-items:center}
+.tab select{font:inherit;font-size:11px;border:1px solid var(--borda);padding:2px}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid #ececec;padding:4px 8px;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#fafafa;font-weight:700;color:var(--fraca);border-bottom:1px solid var(--borda);font-size:11px}
+td.n{max-width:300px;overflow:hidden;text-overflow:ellipsis}
+td.m{font:11px var(--mono);color:var(--fraca)}
+tr:hover td{background:#fff8e6}
+.b{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 5px;border:1px solid}
+.b.enviada{color:var(--ok);border-color:var(--ok)}.b.gerada{color:var(--azul);border-color:var(--azul)}
+.b.erro{color:#fff;background:var(--verm);border-color:var(--verm)}.b.gerando,.b.fila{color:var(--amar);border-color:var(--amar)}.b.sem{color:var(--fraca);border-color:#ccc}
+.scroll{overflow:auto;flex:1}
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:auto;flex:1;align-content:start}
+.cel{border-right:1px solid var(--borda);border-bottom:1px solid var(--borda);padding:6px;position:relative}
+.cel:nth-child(4n){border-right:0}
+.cel .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.cel .h .t{background:var(--verm);color:#fff;font-size:10px;font-weight:700;padding:0 5px}
+.cel .h .t.ref{background:var(--ok)}
+.cel .img{aspect-ratio:1;display:grid;place-items:center;background:#fff}
+.cel img{width:100%;height:100%;object-fit:contain}
+.cel .nm{font-size:11px;line-height:1.25;height:2.5em;overflow:hidden;margin-top:3px}
+.cel .ac{display:flex;gap:3px;margin-top:4px}.cel .ac .btn{flex:1;padding:3px 0;font-size:11px}
+.cel .vz{aspect-ratio:1;display:grid;place-items:center;color:var(--fraca);background:repeating-linear-gradient(45deg,#fafafa 0 6px,#f2f2f2 6px 12px)}
+.foot{border-top:1px solid var(--borda);background:var(--cinza);padding:6px 10px;display:flex;gap:10px;align-items:center}
+.foot .c{margin-left:auto;font-weight:700}
+</style></head><body>
+<div class="nav"><b>Imagens eGestor</b><input type="password" value="••••••••••••" aria-label="Token"><button class="btn r">Puxar produtos</button>
+  <input placeholder="Buscar nome / EAN / cód.">
+  <div class="nums"><div><b>197</b><small>produtos</small></div><div><b style="color:var(--fraca)">191</b><small>sem foto</small></div><div><b style="color:var(--azul)">3</b><small>revisar</small></div><div><b style="color:var(--ok)">1</b><small>enviadas</small></div><div><b style="color:var(--verm)">1</b><small>erro</small></div></div></div>
+<div class="wrap">
+  <section class="mod">
+    <div class="tab"><span class="on">Produtos</span><span>Sem foto</span><span>Com erro</span><div class="x"><select><option>gpt-image-2</option></select><select><option>Média</option></select></div></div>
+    <div class="scroll"><table><thead><tr><th><input type="checkbox"></th><th>Cód.</th><th>Produto</th><th>EAN</th><th>Situação</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="foot"><span>6 selecionados</span><span class="c">≈ US$ 0,32</span><button class="btn r">Gerar selecionados</button></div>
+  </section>
+  <section class="mod">
+    <div class="tab"><span class="on">Revisar (3)</span><span>Enviadas (1)</span><span>Todas</span><div class="x"><button class="btn a">Enviar aprovadas (0)</button></div></div>
+    <div class="mosaico" id="mos"></div>
+  </section>
+</div>
+<script src="dados.js"></script>
+<script>
+document.getElementById('tb').innerHTML=[...PRODUTOS,...PRODUTOS].map(p=>`<tr><td><input type="checkbox" ${['fila','sem'].includes(p.st)?'checked':''}></td><td class="m">${p.cod}</td><td class="n">${p.nome}</td><td class="m">${p.ean}</td><td><span class="b ${p.st}">${ROTULO[p.st]}</span></td></tr>`).join('');
+const cards=PRODUTOS.filter(p=>p.img||p.st==='gerando'||p.st==='erro');
+document.getElementById('mos').innerHTML=[...cards,...cards].slice(0,12).map(p=>`<div class="cel">
+ <div class="h">${p.img?`<span class="t ${p.modo==='referencia'?'ref':''}">${p.modo==='referencia'?'REF':'ILUSTR.'}</span>`:'<span></span>'}<span class="b ${p.st}">${ROTULO[p.st]}</span></div>
+ ${p.img?`<div class="img"><img src="${p.img}" alt=""></div>`:`<div class="vz">${p.st==='erro'?p.erro:'Gerando…'}</div>`}
+ <div class="nm">${p.nome}</div>
+ <div class="ac">${p.st==='gerada'?'<button class="btn a">Aprovar</button><button class="btn">Refazer</button>':p.st==='erro'?'<button class="btn">Tentar de novo</button>':''}</div></div>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemplo 4 · Painel padrão</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tinta:#0f172a;--fraca:#64748b;--linha:#e5e7eb;--acao:#4f46e5;--ok:#059669;--alerta:#d97706;--erro:#dc2626;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--sans);color:var(--tinta);background:var(--bg);display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+nav{background:var(--card);border-right:1px solid var(--linha);padding:20px 14px}
+nav b{display:block;font-size:15px;padding:0 8px 18px}
+nav a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:var(--fraca);text-decoration:none;font-weight:500}
+nav a.on{background:#eef2ff;color:var(--acao)}
+nav a span{font-size:12px}
+main{padding:24px 32px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top h1{margin:0;font-size:20px;font-weight:650}
+.top .dir{margin-left:auto;display:flex;gap:8px}
+.btn{font:600 13px var(--sans);border:1px solid var(--linha);background:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--tinta)}
+.btn.pri{background:var(--acao);border-color:var(--acao);color:#fff}
+.conta{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:16px;display:flex;gap:10px;align-items:center;margin-bottom:20px}
+.conta input{flex:1;border:1px solid var(--linha);border-radius:8px;padding:9px 12px;font:inherit}
+.conta small{color:var(--fraca)}
+.duas{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.card h2{font-size:14px;margin:0;padding:14px 16px;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:9px 16px;border-bottom:1px solid var(--linha)}
+td small{display:block;color:var(--fraca);font-variant-numeric:tabular-nums}
+.pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.enviada{background:#d1fae5;color:var(--ok)}.pill.gerada{background:#e0e7ff;color:var(--acao)}.pill.erro{background:#fee2e2;color:var(--erro)}
+.pill.gerando,.pill.fila{background:#fef3c7;color:var(--alerta)}.pill.sem{background:#f1f5f9;color:var(--fraca)}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:16px}
+.f{border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.f .i{aspect-ratio:1;display:grid;place-items:center;background:#fff}
+.f img{width:100%;height:100%;object-fit:contain}
+.f .t{padding:8px 10px;font-size:12.5px;border-top:1px solid var(--linha)}
+.f .a{display:flex;gap:6px;padding:0 10px 10px}.f .a .btn{flex:1;padding:6px}
+.rod{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fafafa;font-size:13px;color:var(--fraca)}
+</style></head><body>
+<nav><b>Imagens de Produto</b><a class="on" href="#">Produtos <span>197</span></a><a href="#">Revisar <span>3</span></a><a href="#">Enviadas <span>1</span></a><a href="#">Melhorar fotos</a><a href="#">Configurações</a></nav>
+<main>
+  <div class="top"><h1>Produtos</h1><div class="dir"><button class="btn">Exportar CSV</button><button class="btn pri">Gerar 6 selecionados</button></div></div>
+  <div class="conta"><input type="password" value="••••••••••••••" aria-label="Token"><button class="btn pri">Puxar produtos</button><small>Papelaria Exemplo · 197 produtos</small></div>
+  <div class="duas">
+    <div class="card"><h2>Produtos <span class="pill sem">191 sem foto</span></h2>
+      <table id="tb"></table>
+      <div class="rod"><span>6 selecionados · gpt-image-2 · média</span><span>≈ US$ 0,32</span></div></div>
+    <div class="card"><h2>Para revisar <button class="btn pri">Enviar aprovadas</button></h2><div class="g" id="g"></div></div>
+  </div>
+</main>
+<script src="dados.js"></script>
+<script>
+document.getElementById('tb').innerHTML=PRODUTOS.slice(0,10).map(p=>`<tr><td style="width:30px"><input type="checkbox" ${['fila','sem'].includes(p.st)?'checked':''}></td><td>${p.nome}<small>#${p.cod} · ${p.ean}</small></td><td style="text-align:right"><span class="pill ${p.st}">${ROTULO[p.st]}</span></td></tr>`).join('');
+document.getElementById('g').innerHTML=PRODUTOS.filter(p=>p.img).map(p=>`<div class="f"><div class="i"><img src="${p.img}" alt=""></div><div class="t">${p.nome}</div>
+  <div class="a">${p.st==='gerada'?'<button class="btn pri">Aprovar</button><button class="btn">Refazer</button>':'<span class="pill enviada">Enviada</span>'}</div></div>`).join('');
+</script>
+</body></html>

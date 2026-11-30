@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estúdio · Fotos de produto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1b'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='9' fill='none' stroke='%23e0402f' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --chao:#f3f3f0; --papel:#fff; --tinta:#19191b; --fraca:#68686d; --sutil:#9a9a9e; --linha:#e3e2de; --linha2:#d2d1cc;
+  --mesa:#1c1c1a; --mesa2:#262624; --mesa-tx:#e4e2dc; --mesa-fr:#9c9a93; --folha:#f7f6f2;
+  --lapis:#d42a1c; --lapis-h:#bb2215; --lapis-cl:#fdecea;
+  --ok:#1b7a45; --ok-cl:#e5f4ea; --ambar:#a8640f; --ambar-cl:#fdf2e1; --azul:#2a5bd7; --azul-cl:#e9effc; --erro:#c42619;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --r:10px; --sombra:0 1px 2px rgba(20,20,18,.06),0 6px 20px rgba(20,20,18,.06);
+  --saida:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 var(--sans);color:var(--tinta);background:var(--chao);display:grid;grid-template-columns:264px minmax(0,1fr);overflow:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lapis);color:#fff}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px}
+button{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+.cod{font:12px var(--mono);color:var(--fraca)}
+[hidden]{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:var(--linha2) transparent}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--linha2);background:var(--papel);border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:#f6f6f3}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.btn.pri:hover{background:var(--lapis-h);border-color:var(--lapis-h)}
+.btn.fant{border-color:transparent;background:transparent;color:var(--fraca)}
+.btn.fant:hover{background:rgba(0,0,0,.05);color:var(--tinta)}
+.btn.peq{padding:5px 10px;font-size:12.5px}
+.btn.gde{padding:11px 18px;font-size:14px}
+
+/* ---------- barra lateral (estúdio) ---------- */
+aside.lado{background:var(--mesa);color:var(--mesa-tx);display:flex;flex-direction:column;min-height:0;border-right:1px solid #000}
+.marca{display:flex;align-items:center;gap:10px;padding:20px 20px 18px}
+.marca svg{width:30px;height:30px}
+.marca b{font-size:15px;letter-spacing:-.01em;display:block;line-height:1.1}
+.marca small{color:var(--mesa-fr);font-size:12px}
+.conta{margin:0 14px 14px;padding:11px 12px;border-radius:var(--r);background:var(--mesa2);font-size:12.5px;display:flex;align-items:center;gap:10px}
+.conta .pt{width:8px;height:8px;border-radius:50%;background:#555;flex:none}
+.conta.on .pt{background:#46c07a;box-shadow:0 0 0 3px rgba(70,192,122,.18)}
+.conta .tx{flex:1;min-width:0}
+.conta .tx b{display:block;font-weight:600;color:var(--mesa-tx)}
+.conta .tx span{color:var(--mesa-fr)}
+.conta button{background:none;border:0;color:var(--mesa-fr);cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px}
+.conta button:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav.menu{display:grid;gap:2px;padding:0 10px}
+nav.menu a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;color:var(--mesa-fr);text-decoration:none;font-weight:550;font-size:13.5px;transition:background .15s,color .15s}
+nav.menu a:hover{background:rgba(255,255,255,.05);color:var(--mesa-tx)}
+nav.menu a.on{background:rgba(255,255,255,.09);color:#fff}
+nav.menu a .ct{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:var(--mesa-fr)}
+nav.menu a .ct.quente{background:var(--lapis);color:#fff;border-radius:99px;padding:0 7px;line-height:19px;font-weight:700}
+.ajustes{margin-top:auto;padding:16px 18px 18px;border-top:1px solid #2e2e2b}
+.ajustes h3{margin:0 0 10px;font-size:11.5px;font-weight:600;color:var(--mesa-fr);letter-spacing:.02em}
+.ajustes .lin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ajustes label{font-size:11.5px;color:var(--mesa-fr);display:grid;gap:4px}
+.ajustes select{background:var(--mesa2);color:var(--mesa-tx);border:1px solid #3a3a37;border-radius:7px;padding:7px 8px;font:inherit;font-size:12.5px;width:100%}
+.ajustes .preco{margin-top:10px;font-size:12px;color:var(--mesa-fr)}
+.ajustes .preco b{color:var(--mesa-tx);font-weight:600}
+
+/* ---------- área principal ---------- */
+main{min-height:0;overflow:auto;position:relative}
+.vista{padding:26px 34px 120px;max-width:1360px;margin:0 auto}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.cab h1{font-size:22px;font-weight:680;letter-spacing:-.015em;margin:0}
+.cab .sub{color:var(--fraca)}
+.cab .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* conectar (estado vazio) */
+.conectar{max-width:520px;margin:9vh auto 0;text-align:center}
+.conectar .ilu{width:150px;height:110px;margin:0 auto 18px;display:block}
+.conectar h1{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+.conectar p{color:var(--fraca);margin:0 0 22px}
+.conectar form{display:flex;gap:8px}
+.conectar input{flex:1;border:1px solid var(--linha2);border-radius:8px;padding:11px 13px;font:inherit;background:var(--papel)}
+.conectar input:focus{outline:2px solid var(--lapis);outline-offset:-1px;border-color:transparent}
+.conectar .nota{font-size:12.5px;color:var(--sutil);margin-top:12px}
+.msg-erro{color:var(--erro);font-size:13px;margin-top:12px;min-height:1em}
+
+/* filtros */
+.ferr{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.busca{position:relative;flex:0 1 340px}
+.busca svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--sutil)}
+.busca input{width:100%;border:1px solid var(--linha2);border-radius:8px;padding:9px 12px 9px 36px;font:inherit;background:var(--papel)}
+.busca input:focus{outline:2px solid var(--lapis);outline-offset:-1px;border-color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--linha2);background:var(--papel);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:550;cursor:pointer;color:var(--fraca)}
+.chip b{font-weight:650;color:var(--tinta);margin-left:3px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip.on b{color:#fff}
+
+/* tabela de produtos */
+.tabela{background:var(--papel);border:1px solid var(--linha);border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
+table{width:100%;border-collapse:collapse}
+thead th{position:sticky;top:0;z-index:2;background:#fafaf8;text-align:left;font-size:12px;font-weight:600;color:var(--fraca);padding:10px 14px;border-bottom:1px solid var(--linha)}
+tbody td{padding:9px 14px;border-bottom:1px solid #efeeea;vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:#fbfbf9}
+tbody tr.sel{background:#fdf6f5}
+td.ck,th.ck{width:44px;padding-right:0}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--lapis);cursor:pointer;margin:0;vertical-align:middle}
+.mini{width:56px;height:56px;border-radius:8px;border:1px solid var(--linha);background:#fff center/contain no-repeat;display:grid;place-items:center;color:var(--linha2);flex:none;position:relative;padding:0}
+button.mini{cursor:zoom-in;transition:border-color .15s,box-shadow .15s,transform .15s}
+button.mini:hover{border-color:var(--linha2);box-shadow:0 4px 12px rgba(0,0,0,.12);transform:scale(1.04)}
+.mini .nossa{position:absolute;right:-5px;bottom:-5px;font:700 9.5px var(--sans);background:var(--azul);color:#fff;border-radius:99px;padding:1px 5px;border:2px solid #fff}
+.mini .qtd{position:absolute;right:-5px;top:-5px;font:700 9.5px var(--sans);background:var(--tinta);color:#fff;border-radius:99px;padding:1px 5px;border:2px solid #fff}
+.prod{display:flex;gap:12px;align-items:center;min-width:0}
+.prod .tx{min-width:0}
+.prod .nm{font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.sem{background:#f1f1ee;color:var(--fraca)}
+.pill.folha{background:var(--azul-cl);color:var(--azul)}
+.pill.aprov{background:var(--lapis-cl);color:var(--lapis)}
+.pill.env,.pill.tem{background:var(--ok-cl);color:var(--ok)}
+.pill.fila,.pill.gerando{background:var(--ambar-cl);color:var(--ambar)}
+.pill.erro{background:#fdeceb;color:var(--erro)}
+.pill.gerando::before{animation:pulsa 1s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.25}}
+td.ac{text-align:right;width:1%;white-space:nowrap}
+.vazio-tab{padding:40px;text-align:center;color:var(--fraca)}
+
+/* barra de seleção */
+.barra-sel{position:sticky;bottom:18px;margin-top:16px;display:flex;align-items:center;gap:14px;background:var(--mesa);color:var(--mesa-tx);padding:10px 12px 10px 18px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:sobe .25s var(--saida)}
+.barra-sel .q{font-weight:650}
+.barra-sel .c{color:var(--mesa-fr)}
+.barra-sel .dir{margin-left:auto;display:flex;gap:8px}
+.barra-sel .btn.fant{color:var(--mesa-fr)}
+.barra-sel .btn.fant:hover{background:rgba(255,255,255,.08);color:#fff}
+@keyframes sobe{from{transform:translateY(14px);opacity:0}}
+
+/* ---------- folha de contato ---------- */
+main.escuro{background:var(--mesa)}
+main.escuro .cab h1{color:#fff}
+main.escuro .cab .sub{color:var(--mesa-fr)}
+main.escuro .cab .btn:not(.pri){background:var(--mesa2);border-color:#3a3a37;color:var(--mesa-tx)}
+main.escuro .cab .btn:not(.pri):hover{background:#30302d}
+main.escuro .cab .btn:disabled{opacity:.4}
+.folha{background:var(--folha);border-radius:3px;padding:26px 28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3)}
+.folha-cab{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #dcdad3;padding-bottom:12px;margin-bottom:22px;font:12px var(--mono);color:var(--fraca);flex-wrap:wrap}
+.folha-cab b{font:700 17px var(--sans);color:var(--tinta);letter-spacing:-.01em}
+.folha-cab .dica{margin-left:auto}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 20px}
+.quadro{position:relative;cursor:pointer;-webkit-user-select:none;user-select:none}
+.quadro .img{aspect-ratio:1;background:#fff;border:1px solid #e0ded7;display:grid;place-items:center;position:relative;overflow:hidden;transition:border-color .15s}
+.quadro:hover .img{border-color:#b9b7b0}
+.quadro .img img{width:94%;height:94%;object-fit:contain;transition:transform .35s var(--saida),opacity .2s}
+.quadro.riscada .img img{opacity:.45}
+/* seletor de estilo */
+.estilo{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mesa-fr)}
+.seg{display:inline-flex;background:var(--mesa2);border:1px solid #3a3a37;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;color:var(--mesa-fr);font-weight:600;font-size:12.5px;padding:5px 11px;border-radius:6px;cursor:pointer}
+.seg button:hover{color:#fff}
+.seg button.on{background:#f7f6f2;color:var(--tinta)}
+/* estilo cor: moldura verde / vermelha */
+.e-cor .quadro .img{transition:border-color .18s,box-shadow .18s}
+.e-cor .quadro.aprovada .img{border-color:var(--ok);box-shadow:0 0 0 3px var(--ok)}
+.e-cor .quadro.riscada .img{border-color:var(--lapis);box-shadow:0 0 0 3px var(--lapis)}
+.selo{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:2;font:700 11.5px var(--sans);color:#fff;padding:3px 10px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.2);white-space:nowrap}
+.selo.ok{background:var(--ok)}.selo.x{background:var(--lapis)}
+.selo.anim{animation:selo .25s var(--saida)}
+@keyframes selo{from{transform:translate(-50%,6px) scale(.9);opacity:0}}
+/* estilo botões */
+.e-botoes .quadro{cursor:default}
+.marcas{display:flex;gap:6px;margin-top:8px}
+.marcas button{flex:1;border:1px solid #d6d4cd;background:#fff;border-radius:7px;padding:6px 0;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--tinta);transition:background .15s,color .15s,border-color .15s}
+.marcas button:hover{border-color:#b9b7b0}
+.marcas button.ok.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.marcas button.x.on{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.quadro .tag{position:absolute;left:7px;top:7px;font:600 10.5px var(--sans);padding:2px 7px;border-radius:99px;background:var(--ambar-cl);color:var(--ambar);z-index:1}
+.quadro .tag.ref{background:var(--ok-cl);color:var(--ok)}
+.quadro .tag.mel{background:var(--azul-cl);color:var(--azul)}
+.quadro .antes{position:absolute;right:7px;bottom:7px;width:30%;aspect-ratio:1;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25);background:#fff center/cover;border-radius:3px;z-index:1}
+.quadro .lupa{position:absolute;right:7px;top:7px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:zoom-in;opacity:0;transition:opacity .15s}
+.quadro:hover .lupa,.quadro .lupa:focus-visible{opacity:1}
+.quadro .apagar{position:absolute;right:43px;top:7px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s,background .15s,color .15s;color:var(--fraca)}
+.quadro .apagar svg{width:16px;height:16px}
+.quadro .apagar:hover{background:var(--lapis);color:#fff}
+.quadro:hover .apagar,.quadro .apagar:focus-visible{opacity:1}
+.quadro.saindo{animation:sai .22s var(--saida) forwards;pointer-events:none}
+@keyframes sai{to{opacity:0;transform:scale(.92)}}
+.quadro .leg{display:flex;justify-content:space-between;gap:8px;font:11px var(--mono);color:var(--fraca);margin-top:7px}
+.quadro .nm{font-size:12.5px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+svg.risco{position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);aspect-ratio:1;pointer-events:none;overflow:visible;z-index:3}
+svg.risco path{fill:none;stroke:var(--lapis);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;
+  stroke-dasharray:var(--len);stroke-dashoffset:0}
+svg.risco.anim path{stroke-dashoffset:var(--len);animation:traco .42s var(--saida) forwards}
+svg.risco.anim path+path{animation-delay:.12s}
+@keyframes traco{to{stroke-dashoffset:0}}
+.quadro.pendente{cursor:default}
+.revela{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:10px;color:var(--fraca);font:12px var(--mono);
+  background:linear-gradient(110deg,#fff 35%,#f1f0eb 50%,#fff 65%) 0 0/250% 100%;animation:brilho 1.6s linear infinite}
+.revela.fila{animation:none;background:#fff;color:var(--sutil)}
+@keyframes brilho{to{background-position:-250% 0}}
+.quadro .falha{padding:14px;text-align:center;font-size:12px;color:var(--erro);display:grid;gap:10px;justify-items:center}
+.folha-vazia{padding:60px 20px;text-align:center;color:var(--fraca)}
+.folha-vazia b{display:block;color:var(--tinta);font-size:16px;margin-bottom:4px}
+
+/* enviadas / melhorar (grade clara) */
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.cartao{background:var(--papel);border:1px solid var(--linha);border-radius:12px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.cartao .img{aspect-ratio:1;background:#fff center/contain no-repeat;border-bottom:1px solid var(--linha);position:relative}
+.cartao .img input{position:absolute;left:10px;top:10px}
+.cartao .tx{padding:10px 12px;font-size:13px;flex:1}
+.cartao .tx .nm{font-weight:550;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cartao .ac{padding:0 12px 12px;display:flex;gap:6px}
+.cartao .ac .btn{flex:1}
+.aviso{display:flex;gap:12px;align-items:flex-start;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:13px;color:var(--fraca)}
+.aviso svg{color:var(--ambar);margin-top:1px}
+.aviso b{color:var(--tinta)}
+
+/* ---------- gaveta do produto ---------- */
+dialog{border:0;padding:0;color:var(--tinta)}
+dialog::backdrop{background:rgba(18,18,16,.45)}
+dialog.gaveta{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(460px,100vw);box-shadow:-20px 0 50px rgba(0,0,0,.2)}
+dialog.gaveta[open]{animation:entra .28s var(--saida)}
+@keyframes entra{from{transform:translateX(40px);opacity:0}}
+.gav{display:flex;flex-direction:column;height:100%}
+.gav-cab{padding:20px 22px 14px;border-bottom:1px solid var(--linha);display:flex;gap:12px;align-items:flex-start}
+.gav-cab h2{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.gav-cab .btn{margin-left:auto}
+.gav-corpo{padding:18px 22px;overflow:auto;flex:1;display:grid;gap:18px;align-content:start}
+.campo > label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.campo input[type=text],.campo textarea{width:100%;border:1px solid var(--linha2);border-radius:8px;padding:9px 11px;font:inherit;background:#fff}
+.campo textarea{min-height:64px;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:2px solid var(--lapis);outline-offset:-1px;border-color:transparent}
+.campo .dica{font-size:12px;color:var(--fraca);margin-top:5px}
+.fontes{display:grid;gap:8px}
+.fonte{display:flex;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:9px;cursor:pointer;transition:border-color .15s,background .15s}
+.fonte:hover{border-color:var(--linha2)}
+.fonte.on{border-color:var(--lapis);background:#fffafa}
+.fonte input{accent-color:var(--lapis)}
+.fonte .th{width:48px;height:48px;border-radius:6px;border:1px solid var(--linha);background:#fff center/contain no-repeat;flex:none;display:grid;place-items:center;color:var(--sutil)}
+.fonte .tx{font-size:13px;flex:1;min-width:0}
+.fonte .tx b{display:block;font-weight:600}
+.fonte .tx span{color:var(--fraca);font-size:12px}
+.versoes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.versoes a{aspect-ratio:1;border:1px solid var(--linha);border-radius:6px;background:#fff center/contain no-repeat;position:relative}
+.versoes a span{position:absolute;bottom:3px;left:3px;font-size:10px;font-weight:700;background:#fff;border-radius:99px;padding:0 5px}
+.gav-rod{padding:14px 22px;border-top:1px solid var(--linha);display:flex;align-items:center;gap:12px}
+.gav-rod .c{color:var(--fraca);font-size:12.5px}
+.gav-rod .btn{margin-left:auto}
+
+/* ---------- lupa (ampliar) ---------- */
+dialog.lupa-dlg{background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+dialog.lupa-dlg::backdrop{background:rgba(14,14,12,.88)}
+.lupa-in{height:100%;display:grid;grid-template-rows:1fr auto;color:var(--mesa-tx)}
+.lupa-fotos{display:flex;gap:24px;align-items:center;justify-content:center;padding:30px 70px 10px;min-height:0}
+.lupa-fotos figure{margin:0;height:100%;max-height:78vh;aspect-ratio:1;background:#fff;position:relative;flex:0 1 auto;display:grid;place-items:center}
+.lupa-fotos img{max-width:100%;max-height:100%;object-fit:contain}
+.lupa-fotos figcaption{position:absolute;top:-24px;left:0;font:12px var(--mono);color:var(--mesa-fr)}
+.lupa-fotos.duplo figure{max-height:62vh}
+.lupa-bar{display:flex;align-items:center;gap:14px;padding:16px 26px 22px}
+.lupa-bar .tx b{display:block;color:#fff;font-size:15px}
+.lupa-bar .tx span{font:12px var(--mono);color:var(--mesa-fr)}
+.lupa-bar .dir{margin-left:auto;display:flex;gap:8px;align-items:center}
+.lupa-bar .btn{background:var(--mesa2);border-color:#3a3a37;color:var(--mesa-tx)}
+.lupa-bar .btn:hover{background:#30302d}
+.lupa-bar .btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.lupa-bar .btn.on{box-shadow:0 0 0 2px #fff inset}
+kbd{font:11px var(--mono);border:1px solid #4a4a46;border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--mesa-fr);margin-left:2px}
+.nav-seta{position:fixed;top:45%;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.nav-seta:hover{background:rgba(255,255,255,.2)}
+.nav-seta.esq{left:14px}.nav-seta.dir{right:14px}
+
+/* ---------- fila de trabalho / avisos ---------- */
+.fila-box{position:fixed;right:20px;bottom:20px;z-index:20;width:330px;background:var(--papel);border:1px solid var(--linha);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:14px 16px;animation:sobe .25s var(--saida)}
+.fila-box .l1{display:flex;align-items:center;gap:8px;font-weight:650;font-size:13.5px}
+.fila-box .l1 .btn{margin-left:auto}
+.fila-box .l2{color:var(--fraca);font-size:12.5px;margin:4px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:4px;background:#eeede9;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lapis);border-radius:99px;transition:width .4s var(--saida)}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:30;background:var(--mesa);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:sobe .25s var(--saida);max-width:560px}
+.toast.erro{background:var(--erro)}
+.toast{animation-name:desce;display:flex;align-items:center;gap:14px}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+@keyframes desce{from{transform:translate(-50%,-12px);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  svg.risco path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<aside class="lado">
+  <div class="marca">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c2c29"/><path d="M16 6.5c6.3-.2 10.2 3.6 10 9.3-.2 5.9-4.6 9.8-10.3 9.7C9.8 25.4 6 21.6 6.2 15.6 6.4 10 10.6 6.6 17.4 6.9" fill="none" stroke="#e0402f" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div><b>Estúdio</b><small>fotos de produto · eGestor</small></div>
+  </div>
+
+  <div class="conta" id="conta">
+    <span class="pt"></span>
+    <div class="tx"><b id="contaTit">Sem conta</b><span id="contaSub">conecte para começar</span></div>
+    <button type="button" id="btnTrocar" hidden>Trocar</button>
+  </div>
+
+  <nav class="menu" aria-label="Seções">
+    <a href="#produtos" data-v="produtos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>Produtos<span class="ct" id="ctProdutos"></span></a>
+    <a href="#folha" data-v="folha"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><ellipse cx="17.2" cy="17.2" rx="4.6" ry="4.2"/></svg>Folha de revisão<span class="ct" id="ctFolha"></span></a>
+    <a href="#melhorar" data-v="melhorar"><svg class="i" viewBox="0 0 24 24"><path d="m4 20 10-10M14 4l.7 2.3L17 7l-2.3.7L14 10l-.7-2.3L11 7l2.3-.7zM19 11l.5 1.5L21 13l-1.5.5L19 15l-.5-1.5L17 13l1.5-.5z"/></svg>Melhorar fotos<span class="ct" id="ctMelhorar"></span></a>
+    <a href="#enviadas" data-v="enviadas"><svg class="i" viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg>Enviadas<span class="ct" id="ctEnviadas"></span></a>
+  </nav>
+
+  <div class="ajustes">
+    <h3>Geração</h3>
+    <div class="lin">
+      <label>Modelo<select id="modelo">
+        <option value="gpt-image-2">gpt-image-2</option>
+        <option value="gpt-image-1.5">gpt-image-1.5</option>
+        <option value="gpt-image-1-mini">gpt-image-1-mini</option>
+      </select></label>
+      <label>Qualidade<select id="qualidade">
+        <option value="low">Rascunho</option>
+        <option value="medium" selected>Média</option>
+        <option value="high">Alta</option>
+      </select></label>
+    </div>
+    <div class="preco">Cada foto ≈ <b id="precoUn"></b></div>
+  </div>
+</aside>
+
+<main id="main">
+  <!-- Conectar -->
+  <section class="vista" id="v-conectar" hidden>
+    <div class="conectar">
+      <svg class="ilu" viewBox="0 0 150 110" aria-hidden="true">
+        <rect x="8" y="10" width="134" height="92" rx="3" fill="#fff" stroke="#e0ded7"/>
+        <g fill="#f1f0eb"><rect x="20" y="22" width="30" height="30"/><rect x="60" y="22" width="30" height="30"/><rect x="100" y="22" width="30" height="30"/><rect x="20" y="60" width="30" height="30"/><rect x="60" y="60" width="30" height="30"/><rect x="100" y="60" width="30" height="30"/></g>
+        <path d="M74 17c13-.6 22 7 21.5 19.5-.5 12.4-9.8 20.6-22 20.3C61 56.5 54 48.4 54.6 36 55.2 24 64 17 78 18" fill="none" stroke="#d42a1c" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <h1>Conecte a loja do cliente</h1>
+      <p>Cole o token pessoal da API do eGestor. O Estúdio puxa todos os produtos com nome e EAN.</p>
+      <form id="formConectar">
+        <input type="password" id="token" placeholder="Token da API do eGestor" autocomplete="off" spellcheck="false" aria-label="Token da API do eGestor">
+        <button class="btn pri gde" id="btnConectar">Puxar produtos</button>
+      </form>
+      <div class="nota">No eGestor: Configurações → API → token pessoal. Fica salvo só neste navegador. Vazio usa a conta teste do <code>.env</code>.</div>
+      <div class="msg-erro" id="erroConectar"></div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="vista" id="v-produtos" hidden>
+    <div class="cab"><h1>Produtos</h1><span class="sub" id="subProdutos"></span>
+      <div class="dir"><button class="btn" id="btnRecarregar" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>Atualizar</button></div></div>
+    <div class="ferr">
+      <div class="busca"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="filtro" placeholder="Buscar por nome, EAN ou código" aria-label="Buscar produto"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="tabela"><table>
+      <thead><tr><th class="ck"><input type="checkbox" id="selTodos" aria-label="Selecionar todos visíveis"></th><th>Produto</th><th>Situação</th><th></th></tr></thead>
+      <tbody id="tbProd"></tbody>
+    </table></div>
+    <div class="barra-sel" id="barraSel" hidden>
+      <span class="q" id="selQ"></span><span class="c" id="selC"></span>
+      <div class="dir"><button class="btn fant" id="btnLimparSel" type="button">Limpar</button><button class="btn pri" id="btnGerarSel" type="button"></button></div>
+    </div>
+  </section>
+
+  <!-- Folha -->
+  <section class="vista" id="v-folha" hidden>
+    <div class="cab"><h1>Folha de revisão</h1><span class="sub" id="subFolha"></span>
+      <div class="dir">
+        <span class="estilo">Marcar com<span class="seg" id="segEstilo" role="group" aria-label="Estilo de marcação"><button type="button" data-estilo="lapis">Lápis</button><button type="button" data-estilo="cor">Cor</button><button type="button" data-estilo="botoes">Botões</button></span></span>
+        <button class="btn" id="btnExcluirRisc" type="button"></button>
+        <button class="btn" id="btnRefazer" type="button"></button>
+        <button class="btn pri" id="btnEnviar" type="button"></button>
+      </div></div>
+    <div class="folha">
+      <div class="folha-cab"><b id="folhaTit">Folha</b><span id="folhaInfo"></span><span class="dica" id="folhaDica"></span></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <!-- Melhorar -->
+  <section class="vista" id="v-melhorar" hidden>
+    <div class="cab"><h1>Melhorar fotos</h1><span class="sub">produtos que já têm foto no eGestor</span></div>
+    <div class="aviso"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5"/></svg>
+      <div><b>A API do eGestor não apaga fotos.</b> A versão melhorada entra ao lado da atual; depois de enviar, apague a antiga no painel do eGestor. A IA pode mudar detalhes do rótulo: confira o antes e depois na folha.</div></div>
+    <div class="ferr"><div class="busca"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="filtroMel" placeholder="Buscar" aria-label="Buscar produto com foto"></div></div>
+    <div class="galeria" id="galMelhorar"></div>
+    <div class="barra-sel" id="barraMel" hidden>
+      <span class="q" id="melQ"></span><span class="c" id="melC"></span>
+      <div class="dir"><button class="btn fant" id="btnLimparMel" type="button">Limpar</button><button class="btn pri" id="btnMelhorarSel" type="button"></button></div>
+    </div>
+  </section>
+
+  <!-- Enviadas -->
+  <section class="vista" id="v-enviadas" hidden>
+    <div class="cab"><h1>Enviadas</h1><span class="sub">fotos que já estão no eGestor</span></div>
+    <div class="galeria" id="galEnviadas"></div>
+  </section>
+</main>
+
+<!-- Gaveta do produto -->
+<dialog class="gaveta" id="gaveta" aria-labelledby="gavTit">
+  <form class="gav" method="dialog" id="formGav">
+    <div class="gav-cab"><div><h2 id="gavTit"></h2><div class="cod" id="gavCod"></div></div>
+      <button class="btn fant peq" value="fechar" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="gav-corpo">
+      <div class="campo"><label for="gavNome">Nome usado na geração</label><input type="text" id="gavNome"><div class="dica">Ajuste se o nome do cadastro estiver abreviado. Não muda o eGestor.</div></div>
+      <div class="campo"><label>Partir de</label><div class="fontes" id="gavFontes"></div></div>
+      <div class="campo"><label for="gavExtra">Observações (opcional)</label><textarea id="gavExtra" placeholder="Ex.: tampa vermelha, vista levemente de cima"></textarea></div>
+      <div class="campo" id="gavVersoesBox" hidden><label>Versões geradas</label><div class="versoes" id="gavVersoes"></div></div>
+    </div>
+    <div class="gav-rod"><span class="c" id="gavCusto"></span><button class="btn pri" id="gavGerar" value="gerar">Gerar foto</button></div>
+  </form>
+</dialog>
+
+<!-- Ampliar -->
+<dialog class="lupa-dlg" id="lupa" aria-label="Ampliar foto">
+  <div class="lupa-in">
+    <div class="lupa-fotos" id="lupaFotos"></div>
+    <div class="lupa-bar">
+      <div class="tx"><b id="lupaNm"></b><span id="lupaCod"></span></div>
+      <div class="dir">
+        <button class="btn" id="lupaExcluir" type="button">Excluir <kbd>Del</kbd></button>
+        <button class="btn" id="lupaMelhorar" type="button" hidden>Melhorar esta foto</button>
+        <button class="btn" id="lupaAbrir" type="button" hidden>Abrir produto</button>
+        <button class="btn" id="lupaRiscar" type="button">Riscar <kbd>X</kbd></button>
+        <button class="btn" id="lupaAprovar" type="button">Circular <kbd>A</kbd></button>
+        <button class="btn" id="lupaFechar" type="button">Fechar <kbd>Esc</kbd></button>
+      </div>
+    </div>
+  </div>
+  <button class="nav-seta esq" id="lupaAnt" type="button" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav-seta dir" id="lupaProx" type="button" aria-label="Próxima"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+
+<div class="fila-box" id="filaBox" hidden>
+  <div class="l1"><span id="filaTit"></span><button class="btn fant peq" id="btnParar" type="button">Parar</button></div>
+  <div class="l2" id="filaAtual"></div>
+  <div class="prog"><i id="filaProg"></i></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRECO = {'gpt-image-2':{low:.006,medium:.053,high:.211},'gpt-image-1.5':{low:.009,medium:.034,high:.133},'gpt-image-1-mini':{low:.005,medium:.011,high:.036}};
+const usd = v => 'US$ ' + v.toFixed(v < .1 ? 3 : 2).replace('.', ',');
+
+let produtos = [];          // do eGestor
+let imagens = [];           // histórico (saida/*.png + meta)
+let selProd = new Set(), selMel = new Set();
+let filtroChip = 'sem';
+const fila = [];            // trabalhos de geração
+let rodando = false, parar = false, feitos = 0, totalFila = 0, atual = null;
+const falhas = {};          // codigo -> mensagem de erro
+
+/* ---------- utilidades ---------- */
+function precoUn(){ return PRECO[$('modelo').value][$('qualidade').value]; }
+function toast(msg, erro, acao){
+  const t = $('toast'); t.textContent = msg; t.className = 'toast' + (erro ? ' erro' : ''); t.hidden = false;
+  if (acao){ const b = document.createElement('button'); b.type = 'button'; b.textContent = acao.rotulo; b.onclick = () => { t.hidden = true; acao.fn(); }; t.append(b); }
+  clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, acao ? 8000 : erro ? 6000 : 3200);
+}
+function token(){ return localStorage.getItem('egToken') || ''; }
+function fd(obj){ const f = new FormData(); for (const [k, v] of Object.entries(obj)) if (v !== undefined && v !== null && v !== '') f.append(k, v); return f; }
+async function api(params, metodo = 'POST'){
+  const r = await fetch('api.php' + (metodo === 'GET' ? '?' + new URLSearchParams(params) : ''), metodo === 'GET' ? {} : {method:'POST', body: params instanceof FormData ? params : fd(params)});
+  let d; try { d = await r.json(); } catch(e){ throw new Error('Resposta inválida do servidor (' + r.status + ').'); }
+  if (d.erro) { const e = new Error(d.erro); e.dados = d; throw e; }
+  return d;
+}
+function salvarAjustes(){ localStorage.setItem('ajustes', JSON.stringify({m:$('modelo').value, q:$('qualidade').value})); }
+
+/* ---------- estado derivado ---------- */
+function imgsDe(cod){ return imagens.filter(i => i.codigo == cod); }
+function naFolha(i){ return !i.enviado_em; }
+// Uma riscada só fica na folha enquanto for a versão mais nova do produto
+function visivelNaFolha(i){
+  if (!naFolha(i) || !i.codigo) return false;   // sem produto ligado não dá para enviar
+  if (i.marca !== 'descartada') return true;
+  const mais = imgsDe(i.codigo).find(x => !x.enviado_em); // historico vem do mais novo para o mais antigo
+  return mais === i;
+}
+function situacao(p){
+  if (fila.some(j => j.cod == p.codigo) || atual?.cod == p.codigo) return atual?.cod == p.codigo ? ['gerando','Gerando'] : ['fila','Na fila'];
+  if (falhas[p.codigo]) return ['erro','Erro'];
+  const im = imgsDe(p.codigo);
+  if (im.some(i => i.enviado_em)) return ['env','Enviada'];
+  if (im.some(i => i.marca === 'aprovada')) return ['aprov','Aprovada'];
+  if (im.some(visivelNaFolha)) return ['folha','Na folha'];
+  if (p.fotos) return ['tem', p.fotos > 1 ? p.fotos + ' fotos no eGestor' : 'Tem foto'];
+  return ['sem','Sem foto'];
+}
+// Miniatura: a foto que está no eGestor; sem ela, a última gerada por nós
+function miniDe(p){
+  if (p.fotos && (p.thumb || p.foto)) return {src: p.thumb || p.foto, nossa: false};
+  const im = imgsDe(p.codigo)[0];
+  return im ? {src: im.arquivo, nossa: true} : null;
+}
+
+/* ---------- navegação ---------- */
+function irPara(v){
+  if (!produtos.length && v !== 'conectar') v = 'conectar';
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 'v-' + v;
+  document.querySelectorAll('nav.menu a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  $('main').classList.toggle('escuro', v === 'folha');
+  $('main').scrollTop = 0;
+  render();
+}
+function vistaAtual(){ return (location.hash || '#produtos').slice(1); }
+window.addEventListener('hashchange', () => irPara(vistaAtual()));
+
+/* ---------- render ---------- */
+function render(){
+  renderContadores();
+  const v = vistaAtual();
+  if (v === 'produtos') renderProdutos();
+  if (v === 'folha') renderFolha();
+  if (v === 'melhorar') renderMelhorar();
+  if (v === 'enviadas') renderEnviadas();
+  renderFila();
+}
+
+function renderContadores(){
+  const nFolha = imagens.filter(visivelNaFolha).length + fila.length + (atual ? 1 : 0);
+  $('ctProdutos').textContent = produtos.length || '';
+  $('ctFolha').textContent = nFolha || '';
+  $('ctFolha').classList.toggle('quente', nFolha > 0);
+  $('ctMelhorar').textContent = produtos.filter(p => p.fotos).length || '';
+  $('ctEnviadas').textContent = imagens.filter(i => i.enviado_em).length || '';
+  const c = $('conta');
+  c.classList.toggle('on', produtos.length > 0);
+  $('contaTit').textContent = produtos.length ? 'Conta conectada' : 'Sem conta';
+  $('contaSub').textContent = produtos.length ? produtos.length + ' produtos' : 'conecte para começar';
+  $('btnTrocar').hidden = !produtos.length;
+}
+
+const CHIPS = [['todos','Todos'],['sem','Sem foto'],['tem','Com foto'],['folha','Na folha'],['env','Enviadas'],['erro','Erro']];
+function filtrados(){
+  const f = $('filtro').value.trim().toLowerCase();
+  return produtos.filter(p => {
+    const s = situacao(p)[0];
+    if (filtroChip === 'sem' && !['sem','fila','gerando','erro'].includes(s)) return false;
+    if (filtroChip === 'tem' && s !== 'tem') return false;
+    if (filtroChip === 'folha' && !['folha','aprov','fila','gerando'].includes(s)) return false;
+    if (filtroChip === 'env' && s !== 'env') return false;
+    if (filtroChip === 'erro' && s !== 'erro') return false;
+    return !f || (p.nome + ' ' + p.ean + ' ' + p.codigo).toLowerCase().includes(f);
+  });
+}
+function renderProdutos(){
+  const conta = {todos: produtos.length, sem:0, tem:0, folha:0, env:0, erro:0};
+  for (const p of produtos){ const s = situacao(p)[0];
+    if (['sem','fila','gerando','erro'].includes(s)) conta.sem++;
+    if (s === 'tem') conta.tem++; if (['folha','aprov','fila','gerando'].includes(s)) conta.folha++;
+    if (s === 'env') conta.env++; if (s === 'erro') conta.erro++; }
+  $('chips').innerHTML = CHIPS.filter(([k]) => k === 'todos' || k === 'sem' || conta[k]).map(([k, n]) =>
+    `<button type="button" class="chip ${filtroChip === k ? 'on' : ''}" data-chip="${k}">${n}<b>${conta[k]}</b></button>`).join('');
+  $('subProdutos').textContent = `${conta.sem} sem foto de ${produtos.length}`;
+  const lista = filtrados();
+  $('tbProd').innerHTML = lista.map(p => {
+    const [s, rot] = situacao(p); const mini = miniDe(p);
+    return `<tr class="${selProd.has(p.codigo) ? 'sel' : ''}">
+      <td class="ck"><input type="checkbox" class="ckp" value="${p.codigo}" ${selProd.has(p.codigo) ? 'checked' : ''} aria-label="Selecionar ${esc(p.nome)}"></td>
+      <td><div class="prod">${mini
+        ? `<button type="button" class="mini" data-ver="${p.codigo}" style="background-image:url('${esc(mini.src)}')" aria-label="Ver foto de ${esc(p.nome)}" title="${mini.nossa ? 'Gerada por nós, ainda não está no eGestor' : 'Foto atual no eGestor'}">${mini.nossa ? '<span class="nossa">nova</span>' : ''}${p.fotos > 1 ? `<span class="qtd">${p.fotos}</span>` : ''}</button>`
+        : '<div class="mini"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m4 16 4.5-4.5 4 4L16 12l4 4"/></svg></div>'}
+        <div class="tx"><div class="nm" title="${esc(p.nome)}">${esc(p.nome)}</div><div class="cod">#${p.codigo} · ${p.ean || 'sem EAN'}</div></div></div></td>
+      <td><span class="pill ${s}" ${s === 'erro' ? `title="${esc(falhas[p.codigo])}"` : ''}>${esc(rot)}</span></td>
+      <td class="ac"><button type="button" class="btn peq" data-abrir="${p.codigo}">Abrir</button></td></tr>`;
+  }).join('') || `<tr><td colspan="4" class="vazio-tab">${filtroChip === 'sem' && !$('filtro').value ? 'Todos os produtos já têm foto ou estão na folha.' : 'Nenhum produto com esse filtro.'}</td></tr>`;
+  const vis = lista.map(p => p.codigo);
+  $('selTodos').checked = vis.length > 0 && vis.every(c => selProd.has(c));
+  renderBarraSel();
+}
+function renderBarraSel(){
+  const n = selProd.size;
+  $('barraSel').hidden = !n;
+  if (!n) return;
+  $('selQ').textContent = n === 1 ? '1 produto selecionado' : `${n} produtos selecionados`;
+  $('selC').textContent = `≈ ${usd(n * precoUn())} com ${$('modelo').value}`;
+  $('btnGerarSel').textContent = n === 1 ? 'Gerar 1 foto' : `Gerar ${n} fotos`;
+}
+
+/* folha de contato */
+function semente(t){ let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) % 9973; return h; }
+function rabisco(tipo, seed, anim){
+  const cl = 'risco' + (anim ? ' anim' : '');
+  // traço à mão: varia um pouco por quadro
+  const r = k => ((Math.sin(seed * 9.13 + k * 3.7) + 1) / 2);
+  if (tipo === 'ok'){
+    const a = 3 + r(1) * 4, b = 2 + r(2) * 5;
+    return `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true"><path style="--len:330" d="M${52 + r(3) * 6} ${a} C${84 + r(4) * 6} ${a + 1} ${98 - r(5) * 3} ${22 + r(6) * 6} ${97 - r(7) * 2} ${50} C${96 - r(8) * 2} ${80 - r(9) * 4} ${76 + r(1) * 4} ${97 - b} ${48} ${96 - r(2) * 2} C${18 + r(3) * 4} ${95 - r(4) * 2} ${3 + r(5) * 2} ${76 + r(6) * 3} ${4 + r(7) * 2} ${48} C${5 + r(8) * 2} ${20 - r(9) * 3} ${24 + r(1) * 3} ${5 + r(2)} ${60 + r(3) * 6} ${6 + r(4) * 2}"/></svg>`;
+  }
+  return `<svg class="${cl}" viewBox="0 0 100 100" aria-hidden="true"><path style="--len:120" d="M${14 + r(1) * 4} ${13 + r(2) * 3} L${87 - r(3) * 3} ${88 + r(4) * 2}"/><path style="--len:120" d="M${86 - r(5) * 3} ${11 + r(6) * 3} L${13 + r(7) * 3} ${87 - r(8) * 3}"/></svg>`;
+}
+function itensFolha(){
+  const pend = [...(atual ? [atual] : []), ...fila].map(j => ({pendente:true, job:j}));
+  return [...pend, ...imagens.filter(visivelNaFolha)];
+}
+const TAG = {referencia:['ref','Com referência'], ilustrativa:['','Ilustrativa'], melhoria:['mel','Melhorada']};
+let estilo = localStorage.getItem('estiloMarca') || 'lapis';
+const DICAS = {lapis:'clique: circula (aprova) · de novo: risca (refazer) · de novo: limpa',
+  cor:'clique: verde (aprova) · de novo: vermelho (refazer) · de novo: limpa', botoes:'use os botões Aprovar e Refazer de cada foto'};
+function aplicarEstilo(){
+  $('grade').classList.remove('e-lapis','e-cor','e-botoes'); $('grade').classList.add('e-' + estilo);
+  document.querySelectorAll('#segEstilo button').forEach(b => { b.classList.toggle('on', b.dataset.estilo === estilo); b.setAttribute('aria-pressed', b.dataset.estilo === estilo); });
+  $('folhaDica').textContent = DICAS[estilo];
+}
+function marcaHtml(i, anim){
+  if (estilo === 'lapis') return marcaSvg(i, anim);
+  if (estilo === 'cor') return i.marca === 'aprovada' ? `<span class="selo ok${anim ? ' anim' : ''}">Aprovada</span>` : i.marca === 'descartada' ? `<span class="selo x${anim ? ' anim' : ''}">Refazer</span>` : '';
+  return '';
+}
+function botoesHtml(i){
+  return estilo !== 'botoes' ? '' : `<div class="marcas"><button type="button" class="ok ${i.marca === 'aprovada' ? 'on' : ''}" data-marca="aprovada" aria-pressed="${i.marca === 'aprovada'}">Aprovar</button><button type="button" class="x ${i.marca === 'descartada' ? 'on' : ''}" data-marca="descartada" aria-pressed="${i.marca === 'descartada'}">Refazer</button></div>`;
+}
+function marcaSvg(i, anim){ return i.marca === 'aprovada' ? rabisco('ok', semente(i.nome), anim) : i.marca === 'descartada' ? rabisco('x', semente(i.nome), anim) : ''; }
+function rotuloQuadro(i){ return `${i.produto || i.nome}: ${i.marca === 'aprovada' ? 'circulada' : i.marca === 'descartada' ? 'riscada' : 'sem marca'}`; }
+function renderFolhaCab(){
+  const it = itensFolha();
+  const aprov = imagens.filter(i => visivelNaFolha(i) && i.marca === 'aprovada');
+  const risc = imagens.filter(i => visivelNaFolha(i) && i.marca === 'descartada');
+  const aguard = imagens.filter(i => visivelNaFolha(i) && !i.marca).length;
+  $('subFolha').textContent = it.length ? `${it.length} na folha` : '';
+  $('folhaTit').textContent = 'Folha · ' + new Date().toLocaleDateString('pt-BR');
+  $('folhaInfo').textContent = [aprov.length && `${aprov.length} circulada${aprov.length > 1 ? 's' : ''}`, risc.length && `${risc.length} riscada${risc.length > 1 ? 's' : ''}`, aguard && `${aguard} aguardando`, (fila.length + (atual ? 1 : 0)) && `${fila.length + (atual ? 1 : 0)} revelando`].filter(Boolean).join(' · ');
+  $('btnEnviar').textContent = aprov.length ? `Enviar ${aprov.length} ao eGestor` : 'Enviar circuladas';
+  $('btnEnviar').disabled = !aprov.length;
+  $('btnRefazer').textContent = risc.length ? `Refazer ${risc.length} riscada${risc.length > 1 ? 's' : ''}` : 'Refazer riscadas';
+  $('btnRefazer').disabled = !risc.length;
+  $('btnExcluirRisc').textContent = risc.length ? `Excluir ${risc.length} riscada${risc.length > 1 ? 's' : ''}` : 'Excluir riscadas';
+  $('btnExcluirRisc').disabled = !risc.length;
+  return it;
+}
+function renderFolha(){
+  aplicarEstilo();
+  const it = renderFolhaCab();
+  if (!it.length){
+    $('grade').innerHTML = `<div class="folha-vazia" style="grid-column:1/-1"><b>Folha em branco</b>Selecione produtos em <a href="#produtos">Produtos</a> e clique em gerar. As fotos aparecem aqui para você circular ou riscar.</div>`;
+    return;
+  }
+  let n = 0;
+  $('grade').innerHTML = it.map(x => {
+    n++;
+    if (x.pendente){
+      const j = x.job, ativo = j === atual;
+      return `<div class="quadro pendente"><div class="img"><div class="revela ${ativo ? '' : 'fila'}">${ativo ? 'revelando…' : 'na fila'}</div></div>
+        <div class="leg"><span>${String(n).padStart(2,'0')}</span><span>${esc(j.ean)}</span></div><div class="nm">${esc(j.nome)}</div></div>`;
+    }
+    const i = x, [tc, tt] = TAG[i.modo] || TAG.ilustrativa;
+    const marca = marcaHtml(i, false);
+    return `<div class="quadro ${i.marca === 'descartada' ? 'riscada' : ''} ${i.marca === 'aprovada' ? 'aprovada' : ''}" data-arq="${esc(i.nome)}" ${estilo === 'botoes' ? '' : 'tabindex="0" role="button"'} aria-label="${esc(rotuloQuadro(i))}">
+      <div class="img"><img src="${esc(i.arquivo)}" alt="" loading="lazy"><span class="tag ${tc}">${tt}</span>
+        ${i.original ? `<span class="antes" style="background-image:url('${esc(i.original)}')" title="Foto original"></span>` : ''}
+        <button type="button" class="apagar" data-excluir="${esc(i.nome)}" aria-label="Excluir esta foto" title="Excluir"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+        <button type="button" class="lupa" data-lupa="${esc(i.nome)}" aria-label="Ampliar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5"/></svg></button>${estilo === 'cor' ? marca : ''}</div>
+      ${estilo === 'lapis' ? marca : ''}
+      <div class="leg"><span>${String(n).padStart(2,'0')}${i.codigo ? ' · #' + i.codigo : ''}</span><span>${esc(i.ean || '')}</span></div>
+      <div class="nm">${esc(i.produto || i.nome)}</div>${botoesHtml(i)}</div>`;
+  }).join('');
+}
+
+function renderMelhorar(){
+  const f = $('filtroMel').value.trim().toLowerCase();
+  const lista = produtos.filter(p => p.fotos && (!f || (p.nome + ' ' + p.ean + ' ' + p.codigo).toLowerCase().includes(f)));
+  $('galMelhorar').innerHTML = lista.map(p => `<div class="cartao">
+    <div class="img" style="background-image:url('${esc(p.foto || p.thumb)}')"><input type="checkbox" class="ckm" value="${p.codigo}" ${selMel.has(p.codigo) ? 'checked' : ''} aria-label="Selecionar ${esc(p.nome)}"></div>
+    <div class="tx"><div class="nm">${esc(p.nome)}</div><div class="cod">#${p.codigo} · ${esc(p.ean)}</div></div>
+    <div class="ac"><button type="button" class="btn peq" data-melhorar="${p.codigo}">Melhorar</button><button type="button" class="btn peq fant" data-abrir="${p.codigo}">Abrir</button></div></div>`).join('')
+    || `<div class="folha-vazia" style="grid-column:1/-1;background:#fff;border-radius:12px;border:1px solid var(--linha)"><b>Nenhum produto com foto</b>Quando a loja tiver produtos com foto no eGestor, eles aparecem aqui para melhorar.</div>`;
+  const n = selMel.size;
+  $('barraMel').hidden = !n;
+  if (n){ $('melQ').textContent = `${n} foto${n > 1 ? 's' : ''} selecionada${n > 1 ? 's' : ''}`; $('melC').textContent = `≈ ${usd(n * precoUn())}`; $('btnMelhorarSel').textContent = `Melhorar ${n}`; }
+}
+
+function renderEnviadas(){
+  const lista = imagens.filter(i => i.enviado_em);
+  $('galEnviadas').innerHTML = lista.map(i => `<div class="cartao"><div class="img" style="background-image:url('${esc(i.arquivo)}')"></div>
+    <div class="tx"><div class="nm">${esc(i.produto || i.nome)}</div><div class="cod">#${i.codigo} · enviada ${new Date(i.enviado_em).toLocaleString('pt-BR', {dateStyle:'short', timeStyle:'short'})}</div></div></div>`).join('')
+    || `<div class="folha-vazia" style="grid-column:1/-1;background:#fff;border-radius:12px;border:1px solid var(--linha)"><b>Nada enviado ainda</b>Circule fotos na folha de revisão e envie ao eGestor.</div>`;
+}
+
+function renderFila(){
+  const total = fila.length + (atual ? 1 : 0);
+  $('filaBox').hidden = !rodando;
+  if (!rodando) return;
+  $('filaTit').textContent = `Gerando ${feitos + 1} de ${totalFila}`;
+  $('filaAtual').textContent = atual ? atual.nome : '';
+  $('filaProg').style.width = (totalFila ? (feitos / totalFila) * 100 : 0) + '%';
+}
+
+/* ---------- dados ---------- */
+async function carregarImagens(){
+  try { const r = await api({acao:'historico'}, 'GET'); imagens = r.itens || []; } catch(e){ toast(e.message, true); }
+}
+async function puxarProdutos(tk){
+  const b = $('btnConectar'); b.disabled = true; b.textContent = 'Puxando…'; $('erroConectar').textContent = '';
+  try {
+    const r = await api({acao:'produtos', token: tk});
+    produtos = r.itens;
+    if (tk) localStorage.setItem('egToken', tk); else localStorage.removeItem('egToken');
+    localStorage.setItem('conectado', '1');
+    const sem = produtos.filter(p => !p.ean).length;
+    toast(`${produtos.length} produtos puxados` + (sem ? `, ${sem} sem EAN` : ''));
+    if (vistaAtual() === 'conectar' || !location.hash) location.hash = '#produtos'; else irPara(vistaAtual());
+  } catch(e){
+    $('erroConectar').textContent = e.message;
+    if (vistaAtual() !== 'conectar') { toast(e.message, true); }
+  } finally { b.disabled = false; b.textContent = 'Puxar produtos'; }
+}
+
+/* ---------- geração ---------- */
+function enfileirar(jobs){
+  const novos = jobs.filter(j => !fila.some(x => x.cod == j.cod && x.tipo === j.tipo) && atual?.cod != j.cod);
+  if (!novos.length) return;
+  for (const j of novos) delete falhas[j.cod];
+  fila.push(...novos);
+  if (!rodando){ feitos = 0; totalFila = 0; }
+  totalFila += novos.length;
+  render();
+  if (!rodando) rodarFila();
+}
+async function rodarFila(){
+  rodando = true; parar = false;
+  while (fila.length && !parar){
+    atual = fila.shift(); render();
+    try {
+      const j = atual;
+      let ref = j.ref_url || '';
+      if (j.tipo === 'gerar' && !ref && !j.semRef && j.ean){
+        try { const b = await api({acao:'buscar', ean:j.ean}, 'GET'); if (b.encontrado && b.imagem) ref = b.imagem; } catch(e){}
+      }
+      const f = fd({acao:'gerar', codigo:j.cod, ean:j.ean, nome:j.nome, modelo:$('modelo').value, qualidade:$('qualidade').value,
+        extra:j.extra, ref_url: j.tipo === 'gerar' ? ref : '', melhorar: j.tipo === 'melhorar' ? '1' : '', fonte_url:j.fonte_url, original:j.original});
+      if (j.arquivo) f.append('foto', j.arquivo);
+      await api(f);
+    } catch(e){ falhas[atual.cod] = e.message; toast(`${atual.nome}: ${e.message}`, true); }
+    feitos++;
+    await carregarImagens();
+    atual = null; render();
+  }
+  if (parar && fila.length){ fila.length = 0; }
+  rodando = false; render();
+  if (feitos) toast(parar ? 'Geração interrompida.' : 'Pronto. As fotos estão na folha de revisão.');
+}
+function jobGerar(p, extra){ return {tipo:'gerar', cod:p.codigo, ean:p.ean, nome:p.nome, extra}; }
+function jobMelhorar(p, extra){ return {tipo:'melhorar', cod:p.codigo, ean:p.ean, nome:p.nome, fonte_url:p.foto, extra}; }
+
+/* ---------- marcar / enviar / refazer ---------- */
+async function marcar(arq, marca){
+  const i = imagens.find(x => x.nome === arq); if (!i) return;
+  const antes = i.marca;
+  // só uma circulada por produto
+  if (marca === 'aprovada' && i.codigo){
+    for (const o of imagens) if (o !== i && o.codigo == i.codigo && o.marca === 'aprovada' && !o.enviado_em){ o.marca = undefined; o._limpa = true; api({acao:'marcar', arquivo:o.nome, marca:''}).catch(()=>{}); }
+  }
+  const mudaram = [i];
+  i.marca = marca || undefined;
+  if (marca === 'aprovada' && i.codigo) for (const o of imagens) if (o !== i && o.codigo == i.codigo && !o.enviado_em && o._limpa) { mudaram.push(o); delete o._limpa; }
+  atualizarQuadros(mudaram, i); if ($('lupa').open) renderLupa();
+  try { await api({acao:'marcar', arquivo:arq, marca}); } catch(e){ i.marca = antes; atualizarQuadros([i]); toast(e.message, true); }
+}
+// Atualiza só os quadros que mudaram; só o clicado anima
+function atualizarQuadros(lista, animado){
+  renderContadores();
+  if (vistaAtual() !== 'folha') return;
+  renderFolhaCab();
+  for (const i of lista){
+    const q = document.querySelector(`.quadro[data-arq="${CSS.escape(i.nome)}"]`); if (!q) continue;
+    q.querySelector('svg.risco')?.remove(); q.querySelector('.selo')?.remove();
+    const h = marcaHtml(i, i === animado);
+    if (h) estilo === 'cor' ? q.querySelector('.img').insertAdjacentHTML('beforeend', h) : q.querySelector('.img').insertAdjacentHTML('afterend', h);
+    q.classList.toggle('riscada', i.marca === 'descartada');
+    q.classList.toggle('aprovada', i.marca === 'aprovada');
+    q.querySelectorAll('.marcas button').forEach(b => { const on = b.dataset.marca === i.marca; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    q.setAttribute('aria-label', rotuloQuadro(i));
+  }
+}
+function ciclo(arq){
+  const i = imagens.find(x => x.nome === arq); if (!i) return;
+  marcar(arq, !i.marca ? 'aprovada' : i.marca === 'aprovada' ? 'descartada' : '');
+}
+async function enviarAprovadas(){
+  const aprov = imagens.filter(i => visivelNaFolha(i) && i.marca === 'aprovada');
+  if (!aprov.length) return;
+  const semProd = aprov.filter(i => !i.codigo);
+  const comFoto = aprov.filter(i => produtos.find(p => p.codigo == i.codigo)?.fotos);
+  let msg = `Enviar ${aprov.length} foto${aprov.length > 1 ? 's' : ''} ao eGestor?`;
+  if (comFoto.length) msg += `\n\n${comFoto.length} desses produtos já têm foto. A nova entra ao lado; apague a antiga no painel do eGestor.`;
+  if (semProd.length) msg += `\n\n${semProd.length} foto(s) não estão ligadas a um produto e serão puladas.`;
+  if (!confirm(msg)) return;
+  const b = $('btnEnviar'); b.disabled = true;
+  let ok = 0;
+  for (const i of aprov){
+    if (!i.codigo) continue;
+    b.textContent = `Enviando ${ok + 1} de ${aprov.length - semProd.length}…`;
+    try { await api({acao:'enviar', codigo:i.codigo, arquivo:i.nome, forcar:'1', token:token()}); ok++;
+      const p = produtos.find(p => p.codigo == i.codigo); if (p) p.fotos++;
+    } catch(e){ toast(`${i.produto}: ${e.message}`, true); }
+  }
+  await carregarImagens(); render();
+  toast(`${ok} foto${ok !== 1 ? 's' : ''} enviada${ok !== 1 ? 's' : ''} ao eGestor.`);
+}
+function refazerRiscadas(){
+  const risc = imagens.filter(i => visivelNaFolha(i) && i.marca === 'descartada' && i.codigo);
+  if (!risc.length) return;
+  if (!confirm(`Gerar de novo ${risc.length} foto${risc.length > 1 ? 's' : ''}? ≈ ${usd(risc.length * precoUn())}`)) return;
+  enfileirar(risc.map(i => {
+    const p = produtos.find(p => p.codigo == i.codigo) || {codigo:i.codigo, ean:i.ean, nome:i.produto};
+    if (i.modo === 'melhoria') return {tipo:'melhorar', cod:p.codigo, ean:p.ean || i.ean, nome:i.produto || p.nome, original:(i.original || '').split('/').pop(), extra:i.extra};
+    return {tipo:'gerar', cod:p.codigo, ean:p.ean || i.ean, nome:i.produto || p.nome, ref_url:i.ref_url, semRef: i.modo === 'ilustrativa', extra:i.extra};
+  }));
+}
+
+/* ---------- gaveta ---------- */
+let gavProd = null, gavRef = null;
+async function abrirGaveta(cod){
+  const p = produtos.find(x => x.codigo == cod); if (!p) return;
+  gavProd = p; gavRef = null;
+  $('gavTit').textContent = p.nome; $('gavCod').textContent = `#${p.codigo} · EAN ${p.ean || '—'}`;
+  $('gavNome').value = p.nome; $('gavExtra').value = '';
+  const vs = imgsDe(p.codigo);
+  $('gavVersoesBox').hidden = !vs.length;
+  $('gavVersoes').innerHTML = vs.slice(0, 8).map(i => `<a href="${esc(i.arquivo)}" target="_blank" rel="noopener" style="background-image:url('${esc(i.arquivo)}')">${i.enviado_em ? '<span style="color:var(--ok)">enviada</span>' : i.marca === 'aprovada' ? '<span style="color:var(--lapis)">circulada</span>' : ''}</a>`).join('');
+  renderFontes('buscando');
+  $('gaveta').showModal();
+  if (p.ean){
+    try { const r = await api({acao:'buscar', ean:p.ean}, 'GET'); if (gavProd !== p) return; gavRef = r.encontrado && r.imagem ? r.imagem : null; } catch(e){}
+  }
+  renderFontes();
+}
+function renderFontes(estado){
+  const p = gavProd; const atualSel = document.querySelector('input[name=fonte]:checked')?.value;
+  const ops = [];
+  if (p.foto) ops.push(['melhorar', 'Melhorar a foto atual do eGestor', 'mantém o produto, troca fundo e luz', p.thumb || p.foto]);
+  if (estado === 'buscando') ops.push(['ref', 'Foto pelo EAN', 'buscando no Open Food Facts…', '']);
+  else if (gavRef) ops.push(['ref', 'Foto encontrada pelo EAN', 'rótulo fiel ao produto real', gavRef]);
+  ops.push(['upload', 'Foto do computador', 'mesmo de celular já ajuda', '']);
+  ops.push(['nome', 'Só pelo nome', 'ilustrativa: o rótulo pode sair inventado', '']);
+  const padrao = atualSel && ops.some(o => o[0] === atualSel) ? atualSel : ops[0][0];
+  $('gavFontes').innerHTML = ops.map(([v, t, s, img]) => `<label class="fonte ${v === padrao ? 'on' : ''}"><input type="radio" name="fonte" value="${v}" ${v === padrao ? 'checked' : ''}>
+    <span class="th" style="${img ? `background-image:url('${esc(img)}')` : ''}">${img ? '' : v === 'upload' ? '<svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' : v === 'nome' ? '<svg class="i" viewBox="0 0 24 24"><path d="M5 19h14M7 15l5-11 5 11M9 11h6"/></svg>' : ''}</span>
+    <span class="tx"><b>${t}</b><span>${s}</span>${v === 'upload' ? '<input type="file" id="gavArq" accept="image/jpeg,image/png,image/webp" style="margin-top:6px;font-size:12px;max-width:100%">' : ''}</span></label>`).join('');
+  $('gavCusto').textContent = `≈ ${usd(precoUn())} · ${$('modelo').value}`;
+}
+$('gavFontes').addEventListener('change', e => {
+  if (e.target.name === 'fonte') document.querySelectorAll('.fonte').forEach(l => l.classList.toggle('on', l.contains(e.target)));
+  if (e.target.id === 'gavArq'){ const r = e.target.closest('.fonte').querySelector('input[name=fonte]'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); }
+});
+$('formGav').addEventListener('submit', e => {
+  if (e.submitter?.value !== 'gerar') return;
+  const p = gavProd, fonte = document.querySelector('input[name=fonte]:checked')?.value;
+  const nome = $('gavNome').value.trim() || p.nome, extra = $('gavExtra').value.trim();
+  const arq = $('gavArq')?.files[0];
+  if (fonte === 'upload' && !arq){ e.preventDefault(); toast('Escolha a foto do computador.', true); return; }
+  const base = {cod:p.codigo, ean:p.ean, nome, extra};
+  if (fonte === 'melhorar') enfileirar([{...base, tipo:'melhorar', fonte_url:p.foto}]);
+  else if (fonte === 'ref') enfileirar([{...base, tipo:'gerar', ref_url:gavRef}]);
+  else if (fonte === 'upload') enfileirar([{...base, tipo: p.foto ? 'melhorar' : 'gerar', arquivo:arq, semRef:true}]);
+  else enfileirar([{...base, tipo:'gerar', semRef:true}]);
+  toast('Na fila. A foto vai aparecer na folha de revisão.');
+});
+
+/* ---------- lupa ---------- */
+let lupaArq = null, lupaModo = 'folha', lupaCodigo = null;
+function listaLupa(){ return imagens.filter(visivelNaFolha); }
+function abrirLupa(arq){ lupaModo = 'folha'; lupaArq = arq; renderLupa(); if (!$('lupa').open) $('lupa').showModal(); }
+function abrirFotoProduto(cod){ lupaModo = 'produto'; lupaCodigo = cod; renderLupa(); if (!$('lupa').open) $('lupa').showModal(); }
+function modoBotoes(){
+  const prod = lupaModo === 'produto';
+  for (const id of ['lupaRiscar','lupaAprovar']) $(id).hidden = prod;
+  $('lupaAbrir').hidden = !prod;
+  $('lupaExcluir').hidden = prod;
+}
+function renderLupaProduto(){
+  const p = produtos.find(x => x.codigo == lupaCodigo); if (!p) return $('lupa').close();
+  const box = $('lupaFotos');
+  const doEg = p.fotosLista && p.fotosLista.length ? p.fotosLista : (p.foto ? [p.foto] : []);
+  const nossa = imgsDe(p.codigo)[0];
+  let figs;
+  if (doEg.length) figs = doEg.slice(0, 3).map((u, k) => `<figure><figcaption>no eGestor${doEg.length > 1 ? ` · ${k + 1} de ${doEg.length}${k === 0 ? ' (principal)' : ''}` : ''}</figcaption><img src="${esc(u)}" alt="Foto ${k + 1} de ${esc(p.nome)}"></figure>`);
+  else figs = [`<figure><figcaption>gerada por nós · ainda não está no eGestor</figcaption><img src="${esc(nossa.arquivo)}" alt="${esc(p.nome)}"></figure>`];
+  box.classList.toggle('duplo', figs.length > 1);
+  box.innerHTML = figs.join('');
+  $('lupaNm').textContent = p.nome;
+  $('lupaCod').textContent = `#${p.codigo} · ${p.ean || 'sem EAN'} · ${doEg.length ? (doEg.length > 1 ? doEg.length + ' fotos no eGestor' : '1 foto no eGestor') : 'sem foto no eGestor'}`;
+  $('lupaMelhorar').hidden = !doEg.length;
+  modoBotoes();
+}
+function listaProdutosComFoto(){ return filtrados().filter(p => miniDe(p)); }
+function renderLupa(){
+  if (lupaModo === 'produto') return renderLupaProduto();
+  modoBotoes(); $('lupaMelhorar').hidden = true;
+  const i = imagens.find(x => x.nome === lupaArq); if (!i) return $('lupa').close();
+  const box = $('lupaFotos');
+  box.classList.toggle('duplo', !!i.original);
+  box.innerHTML = (i.original ? `<figure><figcaption>antes</figcaption><img src="${esc(i.original)}" alt="Foto original"></figure>` : '')
+    + `<figure>${i.original ? '<figcaption>depois</figcaption>' : ''}<img src="${esc(i.arquivo)}" alt="${esc(i.produto || '')}"></figure>`;
+  $('lupaNm').textContent = i.produto || i.nome;
+  $('lupaCod').textContent = `${i.codigo ? '#' + i.codigo + ' · ' : ''}${i.ean || ''} · ${(TAG[i.modo] || TAG.ilustrativa)[1]} · ${i.modelo || ''}`;
+  $('lupaAprovar').firstChild.textContent = estilo === 'lapis' ? 'Circular ' : 'Aprovar ';
+  $('lupaRiscar').firstChild.textContent = estilo === 'lapis' ? 'Riscar ' : 'Refazer ';
+  $('lupaAprovar').classList.toggle('on', i.marca === 'aprovada'); $('lupaAprovar').classList.toggle('pri', i.marca === 'aprovada');
+  $('lupaRiscar').classList.toggle('on', i.marca === 'descartada');
+}
+function lupaPasso(d){
+  if (lupaModo === 'produto'){ const l = listaProdutosComFoto(); const k = l.findIndex(p => p.codigo == lupaCodigo); if (k < 0 || !l.length) return; lupaCodigo = l[(k + d + l.length) % l.length].codigo; return renderLupa(); }
+  const l = listaLupa(); const k = l.findIndex(x => x.nome === lupaArq); if (k < 0 || !l.length) return; lupaArq = l[(k + d + l.length) % l.length].nome; renderLupa(); }
+$('lupaAnt').onclick = () => lupaPasso(-1); $('lupaProx').onclick = () => lupaPasso(1);
+$('lupaFechar').onclick = () => $('lupa').close();
+$('lupaAbrir').onclick = () => { $('lupa').close(); abrirGaveta(lupaCodigo); };
+$('lupaMelhorar').onclick = () => { const p = produtos.find(x => x.codigo == lupaCodigo); if (!p) return;
+  if (!confirm(`Melhorar a foto de "${p.nome}"? ≈ ${usd(precoUn())}`)) return;
+  enfileirar([jobMelhorar(p)]); toast('Na fila. A versão melhorada vai aparecer na folha de revisão.'); };
+$('lupaAprovar').onclick = () => { const i = imagens.find(x => x.nome === lupaArq); marcar(lupaArq, i.marca === 'aprovada' ? '' : 'aprovada'); };
+$('lupaRiscar').onclick = () => { const i = imagens.find(x => x.nome === lupaArq); marcar(lupaArq, i.marca === 'descartada' ? '' : 'descartada'); };
+$('lupa').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') lupaPasso(1); else if (e.key === 'ArrowLeft') lupaPasso(-1);
+  else if (lupaModo === 'folha' && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); $('lupaExcluir').click(); }
+  else if (lupaModo === 'folha' && e.key.toLowerCase() === 'a') $('lupaAprovar').click(); else if (lupaModo === 'folha' && e.key.toLowerCase() === 'x') $('lupaRiscar').click();
+});
+$('lupa').addEventListener('click', e => { if (e.target === $('lupa') || e.target.classList.contains('lupa-fotos')) $('lupa').close(); });
+
+/* ---------- eventos ---------- */
+$('formConectar').addEventListener('submit', e => { e.preventDefault(); puxarProdutos($('token').value.trim()); });
+$('btnTrocar').onclick = () => { produtos = []; selProd.clear(); localStorage.removeItem('conectado'); $('token').value = token(); location.hash = '#conectar'; irPara('conectar'); };
+$('btnRecarregar').onclick = async () => { await puxarProdutos(token()); };
+$('filtro').addEventListener('input', renderProdutos);
+$('filtroMel').addEventListener('input', renderMelhorar);
+$('chips').addEventListener('click', e => { const c = e.target.closest('[data-chip]'); if (c){ filtroChip = c.dataset.chip; renderProdutos(); } });
+$('tbProd').addEventListener('change', e => { if (e.target.classList.contains('ckp')){ const c = +e.target.value; e.target.checked ? selProd.add(c) : selProd.delete(c); e.target.closest('tr').classList.toggle('sel', e.target.checked); renderBarraSel(); $('selTodos').checked = filtrados().every(p => selProd.has(p.codigo)); } });
+$('selTodos').addEventListener('change', e => { for (const p of filtrados()) e.target.checked ? selProd.add(p.codigo) : selProd.delete(p.codigo); renderProdutos(); });
+$('btnLimparSel').onclick = () => { selProd.clear(); renderProdutos(); };
+$('btnGerarSel').onclick = () => {
+  const ps = produtos.filter(p => selProd.has(p.codigo));
+  const semEan = ps.filter(p => !p.ean).length;
+  if (!confirm(`Gerar ${ps.length} foto${ps.length > 1 ? 's' : ''} com ${$('modelo').value} (${$('qualidade').selectedOptions[0].text.toLowerCase()})?\nCusto estimado: ${usd(ps.length * precoUn())}` + (semEan ? `\n${semEan} sem EAN: serão feitas só pelo nome.` : ''))) return;
+  enfileirar(ps.map(p => jobGerar(p)));
+  selProd.clear(); location.hash = '#folha';
+};
+document.addEventListener('click', e => {
+  const vf = e.target.closest('[data-ver]'); if (vf){ abrirFotoProduto(+vf.dataset.ver); return; }
+  const a = e.target.closest('[data-abrir]'); if (a){ abrirGaveta(+a.dataset.abrir); return; }
+  const m = e.target.closest('[data-melhorar]'); if (m){ const p = produtos.find(x => x.codigo == m.dataset.melhorar); enfileirar([jobMelhorar(p)]); toast('Na fila. A versão melhorada vai aparecer na folha.'); return; }
+  const l = e.target.closest('[data-lupa]'); if (l){ e.stopPropagation(); abrirLupa(l.dataset.lupa); return; }
+  const ex = e.target.closest('[data-excluir]'); if (ex){ e.stopPropagation(); excluir([ex.dataset.excluir]); return; }
+  const bm = e.target.closest('.marcas [data-marca]');
+  if (bm){ const arq = bm.closest('.quadro').dataset.arq, i = imagens.find(x => x.nome === arq); marcar(arq, i?.marca === bm.dataset.marca ? '' : bm.dataset.marca); return; }
+  const se = e.target.closest('#segEstilo [data-estilo]');
+  if (se){ estilo = se.dataset.estilo; localStorage.setItem('estiloMarca', estilo); renderFolha(); return; }
+  const q = e.target.closest('.quadro[data-arq]'); if (q && estilo !== 'botoes'){ ciclo(q.dataset.arq); }
+});
+$('grade').addEventListener('keydown', e => { const q = e.target.closest('.quadro[data-arq]'); if (q && estilo !== 'botoes' && e.target === q && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); ciclo(q.dataset.arq); } });
+$('galMelhorar').addEventListener('change', e => { if (e.target.classList.contains('ckm')){ const c = +e.target.value; e.target.checked ? selMel.add(c) : selMel.delete(c); renderMelhorar(); } });
+$('btnLimparMel').onclick = () => { selMel.clear(); renderMelhorar(); };
+$('btnMelhorarSel').onclick = () => {
+  const ps = produtos.filter(p => selMel.has(p.codigo));
+  if (!confirm(`Melhorar ${ps.length} foto${ps.length > 1 ? 's' : ''}? ≈ ${usd(ps.length * precoUn())}`)) return;
+  enfileirar(ps.map(p => jobMelhorar(p))); selMel.clear(); location.hash = '#folha';
+};
+$('btnEnviar').onclick = enviarAprovadas;
+$('btnRefazer').onclick = refazerRiscadas;
+$('btnExcluirRisc').onclick = () => {
+  const risc = imagens.filter(i => visivelNaFolha(i) && i.marca === 'descartada').map(i => i.nome);
+  if (risc.length) excluir(risc);
+};
+$('lupaExcluir').onclick = () => {
+  const l = listaLupa(), k = l.findIndex(x => x.nome === lupaArq), alvo = lupaArq;
+  const prox = l.length > 1 ? l[(k + 1) % l.length].nome : null;
+  excluir([alvo]);
+  if (prox && prox !== alvo){ lupaArq = prox; renderLupa(); } else $('lupa').close();
+};
+
+/* Excluir: tira da folha e manda para a lixeira (dá para desfazer) */
+async function excluir(nomes){
+  const alvo = imagens.filter(i => nomes.includes(i.nome) && !i.enviado_em);
+  if (!alvo.length) return;
+  for (const i of alvo) document.querySelector(`.quadro[data-arq="${CSS.escape(i.nome)}"]`)?.classList.add('saindo');
+  await new Promise(r => setTimeout(r, 200));
+  imagens = imagens.filter(i => !alvo.includes(i));
+  render();
+  const f = new FormData(); f.append('acao', 'excluir'); for (const i of alvo) f.append('arquivos[]', i.nome);
+  try {
+    await api(f);
+    toast(alvo.length === 1 ? 'Foto excluída da folha.' : `${alvo.length} fotos excluídas da folha.`, false, {rotulo:'Desfazer', fn: () => restaurar(alvo.map(i => i.nome))});
+  } catch(e){ toast(e.message, true); await carregarImagens(); render(); }
+}
+async function restaurar(nomes){
+  const f = new FormData(); f.append('acao', 'restaurar'); for (const n of nomes) f.append('arquivos[]', n);
+  try { await api(f); await carregarImagens(); render(); toast('Foto' + (nomes.length > 1 ? 's' : '') + ' de volta na folha.'); }
+  catch(e){ toast(e.message, true); }
+}
+$('btnParar').onclick = () => { parar = true; $('filaTit').textContent = 'Parando após a foto atual…'; };
+for (const id of ['modelo','qualidade']) $(id).addEventListener('change', () => { salvarAjustes(); $('precoUn').textContent = usd(precoUn()); render(); });
+window.addEventListener('beforeunload', e => { if (rodando){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- início ---------- */
+(async () => {
+  try { const a = JSON.parse(localStorage.getItem('ajustes') || '{}'); if (a.m) $('modelo').value = a.m; if (a.q) $('qualidade').value = a.q; } catch(e){}
+  $('precoUn').textContent = usd(precoUn());
+  $('token').value = token();
+  await carregarImagens();
+  if (localStorage.getItem('conectado')){
+    irPara('conectar'); $('btnConectar').textContent = 'Puxando…';
+    await puxarProdutos(token());
+  } else irPara('conectar');
+  if (produtos.length && (!location.hash || location.hash === '#conectar')) location.hash = '#produtos';
+})();
+</script>
+</body>
+</html>

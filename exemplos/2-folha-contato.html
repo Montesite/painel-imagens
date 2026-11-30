@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemplo 2 · Folha de contato</title>
+<style>
+:root{--fundo:#1c1c1a;--folha:#f6f5f1;--tinta:#1a1a18;--fraca:#77756e;--lapis:#d22d1f;--ok:#1d7a46;--lado:#262624;--ladotx:#d9d7d0;--ladofr:#8f8d86;
+  --mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 var(--sans);background:var(--fundo);color:var(--tinta);display:grid;grid-template-columns:320px 1fr;height:100vh;overflow:hidden}
+aside{background:var(--lado);color:var(--ladotx);display:flex;flex-direction:column;min-height:0;border-right:1px solid #000}
+aside h2{font-size:12px;font-weight:600;color:var(--ladofr);margin:0;padding:18px 18px 8px;letter-spacing:.02em}
+.token{display:flex;gap:6px;padding:0 18px 14px;border-bottom:1px solid #333}
+.token input{flex:1;background:#1a1a19;border:1px solid #3a3a37;color:var(--ladotx);padding:8px;border-radius:6px;font:inherit}
+.btn{font:600 13px var(--sans);border:0;border-radius:6px;padding:8px 12px;cursor:pointer;background:#3a3a37;color:var(--ladotx)}
+.btn.pri{background:var(--lapis);color:#fff}
+.busca{margin:12px 18px 6px;background:#1a1a19;border:1px solid #3a3a37;color:var(--ladotx);padding:8px;border-radius:6px;font:inherit;width:calc(100% - 36px)}
+.lista{flex:1;overflow:auto;padding:4px 0}
+.lista label{display:flex;gap:10px;padding:7px 18px;align-items:center;cursor:pointer;font-size:13px}
+.lista label:hover{background:#2f2f2c}
+.lista .t{flex:1;min-width:0}
+.lista .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista .t small{color:var(--ladofr);font:11px var(--mono)}
+.pt{width:8px;height:8px;border-radius:50%;flex:none;background:#555}
+.pt.enviada{background:#3fae6a}.pt.gerada{background:#e8e3d3}.pt.erro{background:var(--lapis)}.pt.gerando,.pt.fila{background:#d79a2b}
+.rod{padding:14px 18px;border-top:1px solid #333;display:grid;gap:8px}
+.rod .lin{display:flex;justify-content:space-between;font-size:12px;color:var(--ladofr)}
+.rod .btn{padding:11px}
+main{overflow:auto;padding:28px 34px}
+.folha{background:var(--folha);padding:26px 28px 30px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-width:1100px;margin:0 auto}
+.fcab{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid #d8d6cf;padding-bottom:12px;margin-bottom:20px;font:12px var(--mono);color:var(--fraca)}
+.fcab b{font:700 18px var(--sans);color:var(--tinta);letter-spacing:-.01em}
+.fcab .dir{margin-left:auto;display:flex;gap:8px}
+.fcab .btn{background:#e7e5de;color:var(--tinta)} .fcab .btn.pri{background:var(--lapis);color:#fff}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.q{position:relative}
+.q .img{aspect-ratio:1;background:#fff;border:1px solid #e2e0d9;display:grid;place-items:center;position:relative}
+.q img{width:92%;height:92%;object-fit:contain}
+.q .leg{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--fraca);margin-top:6px}
+.q .nm{font-size:12.5px;margin-top:2px;line-height:1.3}
+.q svg.marca{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);pointer-events:none}
+.q .acs{position:absolute;bottom:8px;right:8px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.q:hover .acs{opacity:1}
+.q .acs button{font:600 12px var(--sans);border:0;border-radius:99px;padding:5px 10px;cursor:pointer;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.q .acs .ap{background:var(--lapis);color:#fff}
+.vz{color:var(--fraca);font-size:12px;text-align:center;padding:10px}
+.dica{font:12px var(--mono);color:var(--fraca);margin-top:24px}
+</style></head><body>
+<aside>
+  <h2>Conta eGestor</h2>
+  <div class="token"><input type="password" value="••••••••••••" aria-label="Token"><button class="btn pri">Puxar</button></div>
+  <input class="busca" placeholder="Filtrar 197 produtos">
+  <div class="lista" id="lista"></div>
+  <div class="rod"><div class="lin"><span>6 selecionados · gpt-image-2 · média</span><span>≈ US$ 0,32</span></div><button class="btn pri">Gerar 6 imagens</button></div>
+</aside>
+<main>
+  <div class="folha">
+    <div class="fcab"><b>Folha 01</b><span>30/11/2026 · lote de 8</span><span>2 aprovadas · 1 descartada · 3 aguardando</span>
+      <div class="dir"><button class="btn">Ampliar</button><button class="btn pri">Enviar 2 aprovadas</button></div></div>
+    <div class="grade" id="grade"></div>
+    <p class="dica">Clique para circular (aprovar) · clique de novo para riscar (refazer) · as circuladas vão para o eGestor</p>
+  </div>
+</main>
+<script src="dados.js"></script>
+<script>
+const circ='<svg class="marca" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 4 C82 3 97 22 96 50 C95 80 76 97 48 96 C18 95 3 76 4 48 C5 20 24 6 56 5" fill="none" stroke="#d22d1f" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>';
+const xis='<svg class="marca" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M14 12 L88 90 M86 10 L12 88" stroke="#d22d1f" fill="none" vector-effect="non-scaling-stroke" style="stroke-width:3px" stroke-linecap="round"/></svg>';
+const imgs=PRODUTOS.filter(p=>p.img);
+const folha=[...imgs, ...imgs].slice(0,6).map((p,i)=>({...p,marca:i===0||i===2?'ok':i===4?'x':''}));
+folha.push(PRODUTOS.find(p=>p.st==='gerando'),PRODUTOS.find(p=>p.st==='erro'));
+document.getElementById('grade').innerHTML=folha.map((p,i)=>`<div class="q">
+  <div class="img">${p.img?`<img src="${p.img}" alt="">`:`<div class="vz">${p.st==='erro'?'<span style="color:#d22d1f">'+p.erro+'</span>':'revelando…'}</div>`}
+   ${p.img?'<div class="acs"><button class="ap">Aprovar</button><button>Refazer</button></div>':''}</div>
+  ${p.marca==='ok'?circ:p.marca==='x'?xis:''}
+  <div class="leg"><span>${String(i+1).padStart(2,'0')}</span><span>${p.ean}</span></div>
+  <div class="nm">${p.nome}</div></div>`).join('');
+document.getElementById('lista').innerHTML=PRODUTOS.map(p=>`<label><input type="checkbox" ${['fila','sem'].includes(p.st)&&p.cod!==685?'checked':''}><span class="pt ${p.st}"></span>
+  <span class="t"><span>${p.nome}</span><small>#${p.cod} · ${p.ean}</small></span></label>`).join('');
+</script>
+</body></html>
